@@ -1,0 +1,24 @@
+.titleContainer {
+    margin-left: 7rem;
+    display: block;
+}
+
+.stroke {
+    @mixin light {
+        -webkit-text-stroke: 1px #2B2B2B;
+        text-shadow: 5px 5px 5px black;
+    }
+
+    @mixin dark {
+        -webkit-text-stroke: 1px #fff;
+        text-shadow: 5px 5px 5px white;
+    }
+}
+
+/* .title { */
+/*    font-size: 3.5rem; */
+/* } */
+
+/* .subTitle { */
+/*    font-size: 2rem; */
+/* } */

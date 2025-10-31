@@ -1,0 +1,71 @@
+import { IconType } from 'react-icons';
+// @ts-ignore
+import { StaticImageData } from 'next/image';
+
+
+export type LanguagesProps = {
+  id: string;
+  flag: StaticImageData;
+};
+
+export type UserProps = {
+  id?: number;
+  userName: string;
+  email: string;
+  password: string;
+};
+
+export type ProductProps = {
+  productId?: number;
+  productName: string;
+  productDescription: string;
+  productPrice: number;
+  productImage: StaticImageData;
+};
+// General Methods:
+export const API_URL: string | undefined = process.env.BASE_URL ?? 'http://localhost:5000/api';
+
+// Methods Types:
+
+export type LogInProps = { token: string; id: number };
+
+export type AsyncFunctionWithMultipleArgs<T extends unknown[]> = T extends [
+    ...infer Args,
+    infer ReturnType,
+  ]
+  ? (...args: Args) => ReturnType extends void ? Promise<void> : Promise<ReturnType>
+  : never;
+
+export type FunctionWithMultipleArgs<T extends unknown[]> = T extends [
+    ...infer Args,
+    infer ReturnType,
+  ]
+  ? (...args: Args) => ReturnType
+  : never;
+
+export type FunctionWithoutArgs<T> = () => T;
+export type HttpManager<T, K> = AsyncFunctionWithMultipleArgs<[T,K]>
+// Props Types:
+export type Icons = {
+  key: string,
+  icon: IconType,
+  redirect: string
+}
+export type CloudinaryLinkProps = { id: string; idNum: string;};
+export type CloudinaryCardsProps<T extends string = string> = {
+  [K in T]: CloudinaryLinkProps[];
+}
+export type CloudinaryLinkBuilderProps<T, K> = FunctionWithMultipleArgs<[T, K]>;
+export type NavLinksType = {
+  text: string;
+  link: string;
+  icon?: IconType
+};
+
+export type LocalLinkProps = { id: number; image: StaticImageData };
+
+export type VerticalNavProps = {
+  open?: {(): void};
+  close: {(): void};
+  opened: boolean;
+}

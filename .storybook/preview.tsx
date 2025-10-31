@@ -1,7 +1,7 @@
 import '@mantine/core/styles.css';
 
 import { ColorSchemeScript, MantineProvider } from '@mantine/core';
-import { theme } from '../theme';
+import { retroTheme } from '@utils/theming-mantine/theme';
 
 export const parameters = {
   layout: 'fullscreen',
@@ -32,7 +32,7 @@ export const decorators = [
   (renderStory: any, context: any) => {
     const scheme = (context.globals.theme || 'light') as 'light' | 'dark';
     return (
-      <MantineProvider theme={theme} forceColorScheme={scheme}>
+      <MantineProvider theme={retroTheme} forceColorScheme={scheme}>
         <ColorSchemeScript />
         {renderStory()}
       </MantineProvider>

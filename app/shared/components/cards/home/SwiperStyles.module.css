@@ -1,0 +1,22 @@
+.swiperSlide {
+    height: 28rem;
+    margin-top: 10px;
+    opacity: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    @mixin light {
+        background: linear-gradient(-45deg, #ffedd4 0%, #fff 100%);
+    }
+
+    @mixin dark {
+        background: linear-gradient(-45deg, #d6bba8, rgb(35, 35, 35, 0.71));
+    }
+}
+
+.swiperSlideCardImage {
+    justify-self: self-start;
+    align-self: center;
+}

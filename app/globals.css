@@ -1,0 +1,40 @@
+body {
+    caret-color: transparent;
+
+    @mixin light {
+        background-color: #fbf6f1;
+        color: #232323;
+    }
+
+    @mixin dark {
+        background-color: #3a3a3a;
+        color: #fff;
+    }
+
+    button {
+        @mixin light {
+            background-color: #FFffFF76;
+            color: black;
+            outline: 1px solid #6C3B175E;
+            transition: all 0.2s ease-in-out;
+
+            @mixin hover {
+                background-color: #6C3B175E;
+                color: black;
+                outline: 1px solid #FFffFF76;
+            }
+        }
+
+        @mixin dark {
+            background-color: #faf19d;
+            color: black;
+            outline: 1px solid #FFffFF76;
+            transition: all 0.2s ease-in-out;
+
+             @mixin hover {
+                background-color: rgb(133, 121, 106);
+                color: #fff;
+             }
+        }
+    }
+}
