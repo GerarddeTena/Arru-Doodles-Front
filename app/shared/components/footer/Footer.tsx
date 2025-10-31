@@ -8,16 +8,16 @@ import classes from './Footer.module.css';
 const Footer = memo(() => {
   return (
     <div className={classes.footer}>
-      <Container fluid h='10rem'>
+      <Container fluid h='10rem' className={classes.inner}>
         <NunHada />
-        <Group gap={0} className={classes.links} justify="flex-end" wrap="nowrap">
-          <ActionIcon size="xl" color="gray" variant="subtle">
+        <Group gap={0} className={classes.links}>
+          <ActionIcon size="3rem" color="transparent" variant="outline">
             <FaYoutube size={25} />
           </ActionIcon>
-          <ActionIcon size="xl" color="gray" variant="subtle">
+          <ActionIcon size="3rem" color="transparent" variant="outline">
             <FaInstagram size={25} />
           </ActionIcon>
-          <ActionIcon size="xl" color="gray" variant="subtle">
+          <ActionIcon size="3rem" color="transparent" variant="outline">
             <FaTiktok size={25}/>
           </ActionIcon>
         </Group>

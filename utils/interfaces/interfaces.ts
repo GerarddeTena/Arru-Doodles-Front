@@ -51,7 +51,7 @@ export type Icons = {
   icon: IconType,
   redirect: string
 }
-export type CloudinaryLinkProps = { id: string; idNum: string;};
+export type CloudinaryLinkProps = { id: string; idNum: string; cardName: string;};
 export type CloudinaryCardsProps<T extends string = string> = {
   [K in T]: CloudinaryLinkProps[];
 }

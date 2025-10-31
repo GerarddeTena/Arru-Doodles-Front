@@ -6,17 +6,23 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    background:  #DDD0C1;
+    border: 1px solid black
 
-    @mixin light {
-        background: linear-gradient(-45deg, #ffedd4 0%, #fff 100%);
-    }
-
-    @mixin dark {
-        background: linear-gradient(-45deg, #d6bba8, rgb(35, 35, 35, 0.71));
-    }
 }
 
 .swiperSlideCardImage {
     justify-self: self-start;
     align-self: center;
+}
+
+.swiperSlideCardDescription {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 90% !important;
+    background: #DDD0C1;
+    border-radius: 15px;
+    border: 1px solid #DDD0C1;
 }

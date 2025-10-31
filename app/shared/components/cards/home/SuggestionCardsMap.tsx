@@ -1,17 +1,19 @@
 import { memo } from 'react';
 import Image from 'next/image';
 import { CloudinaryLinkProps } from '@interfaces/interfaces';
+import { caveat, nunito } from "@utils/fonts";
 import { CloudinaryLinkBuilder } from '@utils/management-methods/cloudinary-linking-methods';
-import { Badge, Card, CardSection, Group, Text } from '@mantine/core';
+import { Button, Card, CardSection, Text } from '@mantine/core';
 import styles from './SwiperStyles.module.css';
 
-const CardImages = ({ id, idNum }: CloudinaryLinkProps) => {
+
+const CardImages = ({ id, idNum, cardName }: CloudinaryLinkProps) => {
   return (
     <Card withBorder className={styles.swiperSlide}>
       <CardSection className={styles.swiperSlideCardImage}>
         <Image
-          style={{ borderRadius: '10px', backdropFilter: `blur(50%)` }}
-          src={CloudinaryLinkBuilder({ id, idNum })}
+          style={{ borderRadius: '10px', backdropFilter: `blur(50%)`, outline: '1.5px solid #000' }}
+          src={CloudinaryLinkBuilder({id, idNum, cardName})}
           alt={id}
           width={250}
           height={250}
@@ -19,12 +21,14 @@ const CardImages = ({ id, idNum }: CloudinaryLinkProps) => {
           priority
         />
       </CardSection>
-      <Group mt="md" mb="xs">
-        <Text fw={500}>{id}</Text>
-        <Badge color="pink" variant="filled">
-          On Sale
-        </Badge>
-      </Group>
+      <CardSection mt="md" mb="xs" className={`${styles.swiperSlideCardDescription}
+       ${caveat.className}`}
+      >
+        <Text fw={500} size="2rem" my={25} >{cardName}</Text>
+        <Button size='md' mb='sm' color="pink" variant="default" className={nunito.className}>
+          Shop Now !
+        </Button>
+      </CardSection>
     </Card>
   );
 };

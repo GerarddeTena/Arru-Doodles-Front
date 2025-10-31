@@ -1,5 +1,5 @@
 import CarouselHomeBuilder from '@app/shared/components/cards/home/CarouselHomeBuilder';
-import { Divider, Flex } from '@mantine/core';
+import { Flex } from '@mantine/core';
 
 
 const CarouselHomeComponent = () => {
@@ -9,16 +9,14 @@ const CarouselHomeComponent = () => {
       <Flex
         w="65%"
         direction="row"
-        wrap={'wrap'}
+        wrap='wrap'
         justify="space-evenly"
         align="center"
         aria-label="Carousel"
-        styles={{
-          root: { backdropFilter: 'sepia(90%)', outline: '2px solid brown' },
-        }}
       >
         <CarouselHomeBuilder title="Shop" />
         <CarouselHomeBuilder title="Comics" />
+        <CarouselHomeBuilder title="Sales" />
       </Flex>
 
     </div>

@@ -39,9 +39,9 @@ export default function CarouselHomeBuilder({ title }: { title: string }) {
         centerInsufficientSlides
         grabCursor
       >
-        {suggestionCards.map(({ id, idNum }) => (
+        {suggestionCards.map(({ id, idNum, cardName }) => (
           <SwiperSlide key={id} aria-description='Card suggestion slider component'>
-            <CardImages id={id} idNum={idNum} />
+            <CardImages id={id} idNum={idNum} cardName={cardName}/>
           </SwiperSlide>
         ))}
       </Swiper>
