@@ -4,7 +4,7 @@ import Arru_Bag from '@public/ARRU DOODLES WEB (2).png';
 import Arru_Cup from '@public/ARRU DOODLES WEB (3).png';
 // @ts-ignore
 import Arru_Cover from '@public/Arru_Cover.svg';
-import { CloudinaryLinkProps, LocalLinkProps, NavLinksType } from '@utils/interfaces/interfaces';
+import { LocalLinkProps, NavLinksType } from '@utils/interfaces/interfaces';
 
 
 const ARRU_BAG_ID = 1234321;
@@ -27,24 +27,24 @@ export const DrawerNavLinks = [
   { text: 'News', link: '/news' },
 ]
 
-export const CloudinaryLinks = ({ idNum, id }: CloudinaryLinkProps) => {
-  return `https://res.cloudinary.com/dv5z7i1ty/image/upload/v${idNum}/${id}`;
-};
-
-export const CloudinaryArrayLinks: CloudinaryLinkProps[] = [
-  {
-    idNum: '1760545260',
-    id: 'Screenshot_2025-10-15_181920_pnvp4x.png',
-  },
-  {
-    idNum: '1760545259',
-    id: 'Screenshot_2025-10-15_181902_r4fusr.png',
-  },
-  {
-    idNum: '1760545259',
-    id: 'Screenshot_2025-10-15_181936_nwtq9m.png',
-  },
-];
+// export const CloudinaryLinks = ({ idNum, id }: CloudinaryLinkProps) => {
+//   return `https://res.cloudinary.com/dv5z7i1ty/image/upload/v${idNum}/${id}`;
+// };
+//
+// export const CloudinaryArrayLinks: CloudinaryLinkProps[] = [
+//   {
+//     idNum: '1760545260',
+//     id: 'Screenshot_2025-10-15_181920_pnvp4x.png',
+//   },
+//   {
+//     idNum: '1760545259',
+//     id: 'Screenshot_2025-10-15_181902_r4fusr.png',
+//   },
+//   {
+//     idNum: '1760545259',
+//     id: 'Screenshot_2025-10-15_181936_nwtq9m.png',
+//   },
+// ];
 
 export const LocalSVGLinks: LocalLinkProps[] = [
   {

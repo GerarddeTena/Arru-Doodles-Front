@@ -1,5 +1,5 @@
 {
-  "name": "mantine-next-template",
+  "name": "arru-doodles",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@mantine/core": "8.3.5",
+    "@mantine/form": "^8.3.6",
     "@mantine/hooks": "8.3.5",
     "@next/bundle-analyzer": "^16.0.0",
     "@tabler/icons-react": "^3.35.0",
@@ -66,5 +67,9 @@
     "typescript": "5.9.3",
     "typescript-eslint": "^8.46.0"
   },
-  "packageManager": "yarn@4.10.3"
+  "packageManager": "yarn@4.10.3",
+  "engines": {
+    "node": ">=20.9.0",
+    "npm": ">=10.0.0"
+  }
 }

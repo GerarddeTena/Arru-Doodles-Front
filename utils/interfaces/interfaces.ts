@@ -1,6 +1,7 @@
-import { IconType } from 'react-icons';
+import { FormEventHandler } from 'react';
 // @ts-ignore
 import { StaticImageData } from 'next/image';
+import { IconType } from 'react-icons';
 
 
 export type LanguagesProps = {
@@ -69,3 +70,8 @@ export type VerticalNavProps = {
   close: {(): void};
   opened: boolean;
 }
+
+export type FormComponentProps = {handleSubmit: FormEventHandler<HTMLFormElement>};
+export type ModalTriggerProps = {(): void};
+
+export type ModalProps = {opened: boolean; onClose: () => void};

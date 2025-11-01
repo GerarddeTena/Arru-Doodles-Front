@@ -71,7 +71,6 @@ export const logOut = async () => {
         session.delete('token');
         return {success: true}
     } catch (error) {
-        console.error('[Auth] Logout error:', error);
         return {error: 'Error al cerrar sesión'};
     }
 };
@@ -82,7 +81,6 @@ export const getSession = async () => {
         const token = cookiesSession.get("token");
         return token?.value ?? null;
     } catch (error) {
-        console.error('[Auth] Session verification error:', error);
         return null;
     }
 };

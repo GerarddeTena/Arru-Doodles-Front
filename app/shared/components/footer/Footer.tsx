@@ -1,15 +1,21 @@
+'use client';
 import { memo } from 'react';
-import NunHada from '@app/shared/components/footer/footer-logo/NunHada';
 import { FaInstagram, FaTiktok, FaYoutube } from 'react-icons/fa';
 import { ActionIcon, Container, Group } from '@mantine/core';
 import classes from './Footer.module.css';
+import { ModalTrigger } from '@app/shared/components/footer/footer-trigger/ModalTrigger';
+import { ModalSignUp } from '@app/shared/components/footer/footer-trigger/ModalSignUp';
+import { useDisclosure } from '@mantine/hooks';
 
 
 const Footer = memo(() => {
+  const [opened, {open, close}] = useDisclosure(false)
+
   return (
     <div className={classes.footer}>
       <Container fluid h='10rem' className={classes.inner}>
-        <NunHada />
+        <ModalTrigger open={open} />
+        <ModalSignUp opened={opened} onClose={close} />
         <Group gap={0} className={classes.links}>
           <ActionIcon size="3rem" color="transparent" variant="outline">
             <FaYoutube size={25} />
