@@ -9,5 +9,6 @@ export const styles = {
     justifyContent: 'center',
     alignItems: 'center',
     padding: '1.5rem',
+    borderRadius: '0.5rem',
   },
 };

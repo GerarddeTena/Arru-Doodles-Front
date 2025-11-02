@@ -5,7 +5,7 @@ const NunHada = memo(() => <Image
     src={NunHadaSVG}
     alt='Nuna Dressed as a fairy'
     width={250}
-    height={170}
+    height={200}
     preload
     />
 

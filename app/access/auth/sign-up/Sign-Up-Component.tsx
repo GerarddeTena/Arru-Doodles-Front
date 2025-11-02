@@ -11,11 +11,6 @@ const SignUpComponent = memo(() => {
   const form = useForm<UserProps>({
     mode: 'uncontrolled',
     initialValues: { userName: '', email: '', password: '' },
-    initialErrors: {
-      userName: 'User Name too short',
-      email: 'Email too short',
-      password: 'password to short',
-    },
     validate: {
       userName: (value) => (value.length < 2 ? 'Name must have at least 2 letters' : null),
       email: (value) => (/^\S+@\S+$/.test(value) ? null : 'Invalid email'),

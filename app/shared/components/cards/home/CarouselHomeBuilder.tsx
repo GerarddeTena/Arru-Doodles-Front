@@ -1,50 +1,42 @@
 import CardImages from '@app/shared/components/cards/home/SuggestionCardsMap';
 import { suggestionCards } from '@utils/management-methods/cloudinary-linking-methods';
-import { Swiper, SwiperSlide } from 'swiper/react';
-
-
-
-import 'swiper/css';
-import 'swiper/css/effect-cards';
-import 'swiper/css/pagination';
-
-
-
-import { Autoplay, Navigation } from 'swiper/modules';
-import { Text } from '@mantine/core';
-
+import { Carousel } from '@mantine/carousel';
+import { Container, Text } from '@mantine/core';
 
 
 export default function CarouselHomeBuilder({ title }: { title: string }) {
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
+    <Container
+      fluid
+      about="carousel"
+
     >
-      <Text size="3rem" fw="bold" ff="heading" aria-brailleroledescription='title of each section of the carousel card'>
+      <Text
+        size="3rem"
+        fw="bold"
+        ff="monospace"
+        aria-brailleroledescription="title of each section of the carousel card"
+      >
         {title}
       </Text>
-      <Swiper
-        modules={[Autoplay, Navigation, Autoplay]}
-        style={{ width: '20rem', height: '55%' }}
-        autoplay={{ delay: 2500, disableOnInteraction: false}}
-        loop
-        effect="slide"
-        slidesPerView={1}
-        centeredSlides
-        centerInsufficientSlides
-        grabCursor
+      <Carousel
+        emblaOptions={{
+          loop: true,
+          dragFree: true,
+          align: 'start',
+          container: 'slider',
+        }}
+        slideSize="25%"
+        slideGap='5rem'
+        height='100%'
+        withControls
       >
         {suggestionCards.map(({ id, idNum, cardName }) => (
-          <SwiperSlide key={id} aria-description='Card suggestion slider component'>
-            <CardImages id={id} idNum={idNum} cardName={cardName}/>
-          </SwiperSlide>
+          <Carousel.Slide key={id} aria-description="Card suggestion slider component">
+            <CardImages id={id} idNum={idNum} cardName={cardName} />
+          </Carousel.Slide>
         ))}
-      </Swiper>
-    </div>
+      </Carousel>
+    </Container>
   );
 }

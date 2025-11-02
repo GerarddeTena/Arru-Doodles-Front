@@ -8,7 +8,7 @@ const SVGCover = memo(() => {
       style={{ alignSelf: "center" }}
       alt='Nuna And Thor Hugging each other'
       src={ArruCover}
-      width={300}
+      width={400}
       height={200}
       preload
     />

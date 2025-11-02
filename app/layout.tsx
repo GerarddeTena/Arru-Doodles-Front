@@ -1,4 +1,5 @@
 import '@mantine/core/styles.css';
+import '@mantine/carousel/styles.css'
 import React from 'react';
 import { Metadata } from 'next';
 import { ColorSchemeScript, mantineHtmlProps, MantineProvider } from '@mantine/core';
@@ -9,8 +10,15 @@ import Footer from '@/app/shared/components/footer/Footer';
 
 
 export const metadata: Metadata = {
-  title: 'Mantine Next.js template',
-  description: 'I am using Mantine with Next.js!',
+  title: 'Arru Doodles',
+  description: 'Project Developed With lot of Love and Next + Mantine too ;)',
+  icons: {
+    icon: '/NunHada.svg',
+  },
+  authors: [
+    { name: 'Gerard', url: 'https://github.com/GerarddeTena' },
+    {name: 'Elisabet', url: 'https://artstation.com/artisabet'}
+  ]
 };
 
 export default function RootLayout({ children }: { children: any }) {
@@ -18,7 +26,6 @@ export default function RootLayout({ children }: { children: any }) {
     <html lang="en-es-cat" {...mantineHtmlProps}>
       <head>
         <ColorSchemeScript />
-        <link rel="shortcut icon" href="/favicon.svg" />
         <meta
           name="viewport"
           content="minimum-scale=1, initial-scale=1, width=device-width, user-scalable=no"

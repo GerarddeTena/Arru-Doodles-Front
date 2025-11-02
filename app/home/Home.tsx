@@ -29,9 +29,9 @@ const Home = memo(() => {
         <Flex justify='flex-end' direction='column' visibleFrom="sm">
           <VerticalNav close={close} opened={opened} />
         </Flex>
-        <Flex direction='column'>
           <TitleHome />
           <Divider my="md" variant="dashed" size="md" color="dark" />
+        <Flex direction='column' justify='center' align='center' w='100%'>
           <CarouselHomeComponent />
           <Divider my="md" variant="dotted" size="xl" color="black" />
         </Flex>
