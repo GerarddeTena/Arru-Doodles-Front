@@ -6,6 +6,7 @@ import classes from './Footer.module.css';
 import { ModalTrigger } from '@app/shared/components/footer/footer-trigger/ModalTrigger';
 import { ModalSignUp } from '@app/shared/components/footer/footer-trigger/ModalSignUp';
 import { useDisclosure } from '@mantine/hooks';
+import { ColorSchemeToggle } from '@components/ColorSchemeToggle/ColorSchemeToggle';
 
 
 const Footer = memo(() => {
@@ -27,6 +28,7 @@ const Footer = memo(() => {
             <FaTiktok size={25}/>
           </ActionIcon>
         </Group>
+        <ColorSchemeToggle />
       </Container>
     </div>
   );

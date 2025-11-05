@@ -1,4 +1,4 @@
-import { FormEventHandler } from 'react';
+import { FormEventHandler, ReactNode } from 'react';
 // @ts-ignore
 import { StaticImageData } from 'next/image';
 import { IconType } from 'react-icons';
@@ -66,7 +66,12 @@ export interface NavLinksType<T> {
   link: string;
   icon?: T;
 }
-
+export type MenuHeaderNavLinksProps = {
+  id?: string | number | undefined;
+  text: string;
+  link: string;
+  icon?: ReactNode;
+}
 export type LocalLinkProps = { id: number; image: StaticImageData };
 
 export type VerticalNavProps = {
