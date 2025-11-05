@@ -9,7 +9,7 @@ const LinkActionsNavbar = memo(() => {
   const themeColor = useMantineTheme();
   return (
     <MantineProvider theme={themeColor}>
-      <Group justify="space-evenly" w='75%' align="center">
+      <Group justify="space-evenly" w='100%' align="center">
         {NavLinks.map(({ link, text }) => (
           <Button key={link} className={style.button} component={Link} href={link}>
             {text}

@@ -7,7 +7,7 @@ import './globals.css';
 import { caveat, inter, nunito } from '@/utils/fonts';
 import { retroTheme } from '@/utils/theming-mantine/theme';
 import Footer from '@/app/shared/components/footer/Footer';
-
+import Header from '@app/shared/components/header/Header';
 
 export const metadata: Metadata = {
   title: 'Arru Doodles',
@@ -33,6 +33,7 @@ export default function RootLayout({ children }: { children: any }) {
       </head>
       <body className={`${nunito.className}${caveat.className}${inter.className} `}>
         <MantineProvider theme={retroTheme}>
+          <Header/>
           {children}
           <Footer />
         </MantineProvider>

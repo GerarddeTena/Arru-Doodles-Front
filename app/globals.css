@@ -1,6 +1,6 @@
 body {
     caret-color: transparent;
-
+    min-height: 120vh;
     @mixin light {
         background-color: #fbf6f1;
         color: #232323;
@@ -11,15 +11,18 @@ body {
         color: #fff;
     }
 
+
     button {
+
+        @mixin hover {
+            animation: hover-button 0.20s ease-in-out;
+        }
         @mixin light {
             background-color: #FFffFF76;
             color: black;
             outline: 1px solid #6C3B175E;
-            transition: all 0.2s ease-in-out!important;
 
             @mixin hover {
-                animation: hover-button 0.5s ease-in-out!important;
                 background-color: #6C3B175E;
                 color: black;
                 outline: 1px solid #FFffFF76;
@@ -30,13 +33,11 @@ body {
             background-color: #faf19d;
             color: black;
             outline: 1px solid #FFffFF76;
-            transition: all 0.2s ease-in-out;
 
-             @mixin hover {
-                animation: hover-button 0.5s ease-in-out!important;
+            @mixin hover {
                 background-color: rgb(133, 121, 106);
                 color: #fff;
-             }
+            }
         }
     }
 }
@@ -46,8 +47,16 @@ body {
         transform: scale(1);
     }
 
+    25% {
+        transform: scale(1.025);
+    }
+
     50% {
         transform: scale(1.05);
+    }
+
+    75% {
+        transform: scale(1.025);
     }
 
     100% {

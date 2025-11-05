@@ -1,0 +1,33 @@
+.titleContainer {
+    margin-left: 7rem;
+    display: block;
+}
+
+.stroke {
+    @mixin light {
+        -webkit-text-stroke: 1px #2B2B2B;
+        text-shadow: 1px 1px 1px black;
+    }
+
+    @mixin dark {
+        -webkit-text-stroke: 1px #fff;
+        text-shadow: 1px 1px 1px white;
+    }
+}
+
+.shadow {
+    @mixin dark {
+        -webkit-animation: glow-text 1s ease-in-out infinite alternate;
+        -moz-animation: glow-text 1s ease-in-out infinite alternate;
+        animation: glow-text 1s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes glow-text {
+    from {
+        text-shadow: 0 0 5px white, 0 0 10px white, 0 0 15px #faf19d, 0 0 20px #faf19d, 0 0 25px #faf19d, 0 0 30px #989263FF;
+    }
+    to {
+        text-shadow: 0 0 5px white, 0 0 10px #faf19d, 0 0 15px #faf19d, 0 0 20px #989263, 0 0 25px #989263FF, 0 0 30px #989263FF;
+    }
+}

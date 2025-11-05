@@ -23,6 +23,7 @@ export type ProductProps = {
   productPrice: number;
   productImage: StaticImageData;
 };
+
 // General Methods:
 export const API_URL: string | undefined = process.env.BASE_URL ?? 'http://localhost:5000/api';
 
@@ -46,7 +47,9 @@ export type FunctionWithMultipleArgs<T extends unknown[]> = T extends [
 
 export type FunctionWithoutArgs<T> = () => T;
 export type HttpManager<T, K> = AsyncFunctionWithMultipleArgs<[T,K]>
+
 // Props Types:
+
 export type Icons = {
   key: string,
   icon: IconType,
@@ -57,11 +60,12 @@ export type CloudinaryCardsProps<T extends string = string> = {
   [K in T]: CloudinaryLinkProps[];
 }
 export type CloudinaryLinkBuilderProps<T, K> = FunctionWithMultipleArgs<[T, K]>;
-export type NavLinksType = {
+export interface NavLinksType<T> {
+  id?: string | number | undefined;
   text: string;
   link: string;
-  icon?: IconType
-};
+  icon?: T;
+}
 
 export type LocalLinkProps = { id: number; image: StaticImageData };
 

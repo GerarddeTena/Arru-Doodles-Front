@@ -4,15 +4,15 @@ import { CloudinaryLinkProps } from '@interfaces/interfaces';
 import { caveat, nunito } from "@utils/fonts";
 import { CloudinaryLinkBuilder } from '@utils/management-methods/cloudinary-linking-methods';
 import { Button, Card, CardSection, Text } from '@mantine/core';
-import styles from './SwiperStyles.module.css';
+import styles from './CardSlideStyles.module.css';
 
 
 const CardImages = ({ id, idNum, cardName }: CloudinaryLinkProps) => {
   return (
-    <Card withBorder className={styles.swiperSlide}>
-      <CardSection className={styles.swiperSlideCardImage}>
+    <Card withBorder className={styles.carouselSlide} >
+      <CardSection className={styles.carouselSlideCardImage}>
         <Image
-          style={{ borderRadius: '10px', backdropFilter: `blur(50%)`, outline: '1.5px solid #000' }}
+          style={{ borderRadius: '10px', backdropFilter: `blur(50%)`, outline: '1.5px solid #000'}}
           src={CloudinaryLinkBuilder({id, idNum, cardName})}
           alt={id}
           width={250}
@@ -21,7 +21,7 @@ const CardImages = ({ id, idNum, cardName }: CloudinaryLinkProps) => {
           priority
         />
       </CardSection>
-      <CardSection mt="md" mb="xs" className={`${styles.swiperSlideCardDescription}
+      <CardSection mt="md" mb="xs" className={`${styles.carouselSlideCardDescription}
        ${caveat.className}`}
       >
         <Text fw={500} size="2rem" my={25} >{cardName}</Text>

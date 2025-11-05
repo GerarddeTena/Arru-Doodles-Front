@@ -33,8 +33,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-icons": "^5.5.0",
-    "styles": "^0.2.1",
-    "swiper": "^12.0.3"
+    "styles": "^0.2.1"
   },
   "devDependencies": {
     "@babel/core": "^7.28.4",

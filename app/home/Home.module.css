@@ -1,3 +1,7 @@
 .homeContainer {
     overflow-x: hidden;
+    min-height: 140dvh;
+    justify-self: center;
+    align-self: center;
+    width: 100%;
 }
