@@ -55,6 +55,7 @@ const NavigationComponent = memo(() => {
     </>
   );
 });
+
 NavigationComponent.displayName = 'NavigationComponent';
 export { NavigationComponent };
 

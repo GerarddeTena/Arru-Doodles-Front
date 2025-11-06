@@ -9,14 +9,18 @@ import styles from './CardSlideStyles.module.css';
 
 const CardImages = ({ id, idNum, cardName }: CloudinaryLinkProps) => {
   return (
-    <Card withBorder className={styles.carouselSlide} >
+    <Card
+      withBorder
+      className={styles.carouselSlide}
+      aria-brailleroledescription="Suggestion card with image and Go now button"
+
+    >
       <CardSection className={styles.carouselSlideCardImage}>
         <Image
-          style={{ borderRadius: '10px', backdropFilter: `blur(50%)`, outline: '1.5px solid #000'}}
           src={CloudinaryLinkBuilder({id, idNum, cardName})}
           alt={id}
-          width={250}
-          height={250}
+          width={300}
+          height={300}
           sizes="(max-width: 520px) 100vw, 30vw)"
           priority
         />
@@ -26,7 +30,7 @@ const CardImages = ({ id, idNum, cardName }: CloudinaryLinkProps) => {
       >
         <Text fw={500} size="2rem" my={25} >{cardName}</Text>
         <Button size='md' mb='sm' color="pink" variant="default" className={nunito.className}>
-          Shop Now !
+          Go Now !
         </Button>
       </CardSection>
     </Card>

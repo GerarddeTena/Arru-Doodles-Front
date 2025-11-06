@@ -1,6 +1,7 @@
 body {
     caret-color: transparent;
-    min-height: 120vh;
+    width: 100%;
+
     @mixin light {
         background-color: #fbf6f1;
         color: #232323;
@@ -13,10 +14,10 @@ body {
 
 
     button {
-
         @mixin hover {
             animation: hover-button 0.20s ease-in-out;
         }
+
         @mixin light {
             background-color: #FFffFF76;
             color: black;

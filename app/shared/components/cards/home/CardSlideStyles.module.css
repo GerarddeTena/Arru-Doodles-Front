@@ -6,7 +6,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background: url(https://res.cloudinary.com/dv5z7i1ty/image/upload/v1761062255/background_tile_bzbwz1.png);
+    background: url("https://res.cloudinary.com/dv5z7i1ty/image/upload/v1761062255/background_tile_bzbwz1.png");
     background-size: cover;
     border-radius: 15px;
     border: 1px solid black
@@ -17,7 +17,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 100%;
+    width: 125%;
+    height: 75%;
 }
 
 .carouselSlideCardDescription {
@@ -33,6 +34,7 @@
      @mixin light {
         background: #DDD0C1;
      }
+
      @mixin dark {
         background: #DDD0C1;
         color: black
