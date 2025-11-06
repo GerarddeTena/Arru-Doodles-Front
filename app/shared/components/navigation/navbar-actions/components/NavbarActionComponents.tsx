@@ -1,20 +1,14 @@
 import { memo, useState } from 'react';
-import Link from 'next/link';
-import { NavLinks } from '@utils/content/links';
-import { Button, Group, Input, MantineProvider, useMantineTheme } from '@mantine/core';
-import style from './NavbarButtons.module.css';
+import { Group, Input, MantineProvider, useMantineTheme } from '@mantine/core';
+import { NavLinksMapped } from '@app/shared/components/navigation/navbar-actions/components/NavLinks';
 
 
 const LinkActionsNavbar = memo(() => {
   const themeColor = useMantineTheme();
   return (
     <MantineProvider theme={themeColor}>
-      <Group justify="space-evenly" w='100%' align="center">
-        {NavLinks.map(({ link, text }) => (
-          <Button key={link} className={style.button} component={Link} href={link}>
-            {text}
-          </Button>
-        ))}
+      <Group justify="space-evenly" w="100%" align="center">
+        <NavLinksMapped />
       </Group>
     </MantineProvider>
   );

@@ -3,16 +3,10 @@
 import { memo } from 'react';
 import Navbar from '@app/shared/components/header/navbar/Navbar';
 import { HeadCover } from '@app/shared/components/header/top-bar/components/head-cover/HeadCover';
-import SVGCover from '@app/shared/components/header/top-bar/components/head-cover/SVG/SVGCover';
 import { TopBar } from '@app/shared/components/header/top-bar/TopBar';
-import { LinkActionsNavbar } from '@app/shared/components/navigation/navbar-actions/components/NavbarActionComponents';
-import { VerticalNavProps } from '@interfaces/interfaces';
-import { IconAntennaBars1 } from '@tabler/icons-react';
 import { languagesFlags } from '@utils/content/languages';
-import { Box, Button, Drawer, Flex } from '@mantine/core';
-import { useDisclosure } from '@mantine/hooks';
 import styles from '../Header.module.css';
-
+import { Sidebar } from '@app/shared/components/navigation/header-actions/components/HeaderActionComponents';
 
 const HeaderBuilderComponent = memo(() => {
   return (
@@ -26,36 +20,7 @@ const HeaderBuilderComponent = memo(() => {
 HeaderBuilderComponent.displayName = 'HeaderBuilderComponent';
 export { HeaderBuilderComponent };
 
-const VerticalNav = memo(({ opened, close }: VerticalNavProps) => {
-  return (
-    <section>
-      <Drawer className={styles.sideBar} opened={opened} onClose={close}>
-        <Box className={styles.coverSideBar}>
-          <SVGCover />
-        </Box>
-        <Flex className={styles.sideBarActions}>
-          <LinkActionsNavbar />
-        </Flex>
-      </Drawer>
-    </section>
-  );
-});
-VerticalNav.displayName = 'VerticalNav';
-
-const NavigationComponent = memo(() => {
-  const [opened, { open, close }] = useDisclosure(false);
-  return (
-    <>
-      <Button onClick={open} hiddenFrom="sm">
-        <IconAntennaBars1 />
-      </Button>
-      <Flex justify="flex-end" direction="column" visibleFrom="sm">
-        <VerticalNav close={close} opened={opened} />
-      </Flex>
-    </>
-  );
-});
+const NavigationComponent = memo(() => (<Sidebar/>));
 
 NavigationComponent.displayName = 'NavigationComponent';
 export { NavigationComponent };
-

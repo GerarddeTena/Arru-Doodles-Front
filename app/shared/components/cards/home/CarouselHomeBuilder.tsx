@@ -1,28 +1,26 @@
 import CardImages from '@app/shared/components/cards/home/SuggestionCardsMap';
 import { suggestionCards } from '@utils/management-methods/cloudinary-linking-methods';
+
 import { Carousel } from '@mantine/carousel';
 import { Container } from '@mantine/core';
 
-
 export default function CarouselHomeBuilder() {
+
   return (
-    <Container
-      fluid
-      about="carousel"
-    >
+    <Container fluid about="carousel">
       <Carousel
         emblaOptions={{
           loop: true,
           dragFree: true,
-          breakpoints:{
-            '(max-width: 768px)': {align: 'center'},
-            '(max-width: 480px)': {align: 'end' },
+          breakpoints: {
+            '(max-width: 768px)': { align: 'center' },
+            '(max-width: 480px)': { align: 'end' },
           },
           container: 'slider',
         }}
         slideSize="25%"
-        slideGap='5rem'
-        height='100%'
+        slideGap="5rem"
+        height="100%"
         withControls
       >
         {suggestionCards.map(({ id, idNum, cardName }) => (
@@ -33,4 +31,6 @@ export default function CarouselHomeBuilder() {
       </Carousel>
     </Container>
   );
+
+
 }

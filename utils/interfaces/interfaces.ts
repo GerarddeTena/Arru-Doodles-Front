@@ -2,6 +2,7 @@ import { FormEventHandler, ReactNode } from 'react';
 // @ts-ignore
 import { StaticImageData } from 'next/image';
 import { IconType } from 'react-icons';
+import { Variants } from 'motion/react';
 
 
 export type LanguagesProps = {
@@ -74,13 +75,13 @@ export type MenuHeaderNavLinksProps = {
 }
 export type LocalLinkProps = { id: number; image: StaticImageData };
 
-export type VerticalNavProps = {
-  open?: {(): void};
-  close: {(): void};
-  opened: boolean;
+
+  export interface PathProps {
+  d?: string
+  variants: Variants
+  transition?: { duration: number }
 }
 
 export type FormComponentProps = {handleSubmit: FormEventHandler<HTMLFormElement>};
 export type ModalTriggerProps = {(): void};
-
 export type ModalProps = {opened: boolean; onClose: () => void};

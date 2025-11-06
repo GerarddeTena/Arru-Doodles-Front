@@ -1,8 +1,9 @@
 import CarouselHomeBuilder from '@app/shared/components/cards/home/CarouselHomeBuilder';
 import { Container, Flex } from '@mantine/core';
+import { memo } from 'react';
 
 
-const CarouselHomeComponent = () => {
+const CarouselHomeComponent = memo(() => {
   return (
     <Container fluid>
       <Flex
@@ -11,10 +12,10 @@ const CarouselHomeComponent = () => {
         align="center"
         aria-label="Carousel"
       >
-        <CarouselHomeBuilder title='' />
+        <CarouselHomeBuilder />
       </Flex>
 
     </Container>
   );
-};
+});
 export { CarouselHomeComponent };

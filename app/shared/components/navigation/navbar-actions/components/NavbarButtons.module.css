@@ -1,6 +1,8 @@
 .button {
+    cursor: pointer;
     width: 8rem;
     height: 2.5rem;
+    border-radius: 0.5rem;
     background-color: #FFffFF76;
     color: black;
     outline: 1px solid #6C3B175E;
@@ -10,7 +12,6 @@
     0 10px 20px rgb(0, 0, 0, 0.1);
 
     @mixin hover {
-        animation: hover-button 0.5s ease-in-out;
         background-color: rosybrown;
         color: #FfF;
         box-shadow: 0 0 10px #FFffFF76, 0 0 0.25rem #FFffFF76, 0 0 0.5rem #FFffFF76, 0 0 1rem #FFffFF76;
@@ -21,19 +22,5 @@
             background-color: #faf19d;
             color: black;
         }
-    }
-}
-
-@keyframes hover-button {
-    0% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.1);
-    }
-
-    100% {
-        transform: scale(1);
     }
 }
