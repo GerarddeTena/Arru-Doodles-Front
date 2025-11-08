@@ -16,6 +16,9 @@ const NavLinksMapped = memo(() => {
             initial={false}
             whileHover={{ scale: 1 }}
             whileTap={{ scale: 0.8 }}
+            animate={{
+              animationDuration: '250ms'
+            }}
             key={text}
           >
             {text}

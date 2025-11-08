@@ -7,10 +7,11 @@ const CarouselHomeComponent = memo(() => {
   return (
     <Container fluid>
       <Flex
+        w='100%'
         direction="row"
         justify="center"
         align="center"
-        aria-label="Carousel"
+        aria-label="carousel"
       >
         <CarouselHomeBuilder />
       </Flex>

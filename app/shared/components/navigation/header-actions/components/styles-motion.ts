@@ -1,22 +1,22 @@
 import React, { useEffect, useRef } from 'react';
 
 const container: React.CSSProperties = {
-  position: 'relative',
+  position: 'absolute',
   display: 'flex',
   justifyContent: 'flex-start',
   alignItems: 'stretch',
   flex: 1,
-  width: 500,
+  width: 250,
   maxWidth: '100%',
-  height: 100,
+  height: '105vh',
   borderRadius: 20,
   overflow: 'hidden',
-  outline: "1px solid #000",
+  zIndex: 1000
 };
 
 const nav: React.CSSProperties = {
   width: 300,
-  zIndex: 1000
+
 };
 
 const background: React.CSSProperties = {

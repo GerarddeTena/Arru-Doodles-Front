@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { memo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   background,
@@ -11,70 +11,44 @@ import {
   toggleContainer,
   useDimensions,
 } from '@app/shared/components/navigation/header-actions/components/styles-motion';
+import {
+  itemVariants,
+  navVariants,
+  sidebarVariants,
+} from '@app/shared/components/navigation/header-actions/components/variants-motion';
 import { PathProps } from '@interfaces/interfaces';
 import { NavLinks } from '@utils/content/links';
-import { stagger, Variants } from 'motion/react';
 import * as motion from 'motion/react-client';
+import { Button, Container } from '@mantine/core';
 import styles from '@app/shared/components/navigation/navbar-actions/components/NavbarButtons.module.css';
 
-
-const itemVariants = {
-  open: {
-    y: 0,
-    opacity: 1,
-    transition: { y: { stiffness: 1000, velocity: -100 } },
-  },
-  closed: {
-    y: 50,
-    opacity: 0,
-    transition: { y: { stiffness: 1000 } },
-  },
-};
-
-const navVariants = {
-  open: {
-    transition: { delayChildren: stagger(0.07, { startDelay: 0.2 }) },
-  },
-  closed: {
-    transition: { delayChildren: stagger(0.05, { from: 'last' }) },
-  },
-};
-
-const sidebarVariants: Variants = {
-  open: (height = 1000) => ({
-    clipPath: `circle(${height * 2 + 200}px at 40px 40px)`,
-    transition: { type: 'spring', stiffness: 20, restDelta: 2 },
-  }),
-  closed: {
-    clipPath: 'circle(30px at 40px 40px)',
-    transition: { type: 'spring', stiffness: 400, damping: 40 },
-  },
-};
-
-const MenuItems = () => {
+const MenuItems = memo(() => {
   return (
-    <motion.li
-      variants={itemVariants}
-      whileHover={{ scale: 1 }}
-      whileTap={{ scale: 0.8 }}
-      style={listItem}
-    >
+    <>
       {NavLinks.map(({ link, text }) => (
-        <Link key={text} href={link}>
-          <motion.button className={styles.button}>{text}</motion.button>
-        </Link>
+        <motion.li
+          variants={itemVariants}
+          whileHover={{ scale: 1 }}
+          whileTap={{ scale: 0.8 }}
+          style={listItem}
+          key={text}
+        >
+          <Link href={link}>
+            <motion.button className={styles.button}>{text}</motion.button>
+          </Link>
+        </motion.li>
       ))}
-    </motion.li>
+    </>
   );
-};
+});
 
-const NavigationMenu = () => {
+const NavigationMenu = memo(() => {
   return (
     <motion.ul variants={navVariants} style={list}>
       <MenuItems />
     </motion.ul>
   );
-};
+});
 
 const Path = (props: PathProps) => (
   <motion.path
@@ -87,8 +61,7 @@ const Path = (props: PathProps) => (
 );
 
 const MenuToggle = ({ toggle }: { toggle: () => void }) => (
-  // eslint-disable-next-line react/button-has-type
-  <button style={toggleContainer} onClick={toggle}>
+  <Button hiddenFrom="sm" style={toggleContainer} onClick={toggle}>
     <svg width="23" height="23" viewBox="0 0 23 23">
       <Path
         variants={{
@@ -111,16 +84,16 @@ const MenuToggle = ({ toggle }: { toggle: () => void }) => (
         }}
       />
     </svg>
-  </button>
+  </Button>
 );
 
-export const Sidebar = () => {
+export const Sidebar = memo(() => {
   const [open, setOpen] = useState<boolean>(false);
   const containerRef = useRef(null);
   const { height } = useDimensions(containerRef);
   return (
-    <div>
-      <motion.div style={container}>
+    <div style={container}>
+      <motion.div>
         <motion.nav
           initial={false}
           animate={open ? 'open' : 'closed'}
@@ -128,11 +101,13 @@ export const Sidebar = () => {
           ref={containerRef}
           style={nav}
         >
-          <motion.div variants={sidebarVariants} style={background} />
+          <Container hiddenFrom="sm">
+            <motion.div variants={sidebarVariants} style={background} />
+          </Container>
           <NavigationMenu />
           <MenuToggle toggle={() => setOpen(!open)} />
         </motion.nav>
       </motion.div>
     </div>
   );
-};
+});

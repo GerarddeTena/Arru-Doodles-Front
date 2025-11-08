@@ -1,9 +1,14 @@
+:root {
+    --background-light-color: #fbf6f1;
+    --background-dark-color: #343a40;
+}
+
 body {
     caret-color: transparent;
     width: 100%;
 
     @mixin light {
-        background-color: #fbf6f1;
+        background-color: var(--background-light-color);
         color: #232323;
     }
 

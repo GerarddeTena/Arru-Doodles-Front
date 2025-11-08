@@ -1,13 +1,16 @@
 import '@mantine/core/styles.css';
-import '@mantine/carousel/styles.css'
+import '@mantine/carousel/styles.css';
+
 import React from 'react';
 import { Metadata } from 'next';
 import { ColorSchemeScript, mantineHtmlProps, MantineProvider } from '@mantine/core';
+
 import './globals.css';
+
+import Header from '@app/shared/components/header/Header';
+import Footer from '@/app/shared/components/footer/Footer';
 import { caveat, inter, nunito } from '@/utils/fonts';
 import { retroTheme } from '@/utils/theming-mantine/theme';
-import Footer from '@/app/shared/components/footer/Footer';
-import Header from '@app/shared/components/header/Header';
 
 export const metadata: Metadata = {
   title: 'Arru Doodles',
@@ -17,8 +20,8 @@ export const metadata: Metadata = {
   },
   authors: [
     { name: 'Gerard', url: 'https://github.com/GerarddeTena' },
-    {name: 'Elisabet', url: 'https://artstation.com/artisabet'}
-  ]
+    { name: 'Elisabet', url: 'https://artstation.com/artisabet' },
+  ],
 };
 
 export default function RootLayout({ children }: { children: any }) {
@@ -33,7 +36,7 @@ export default function RootLayout({ children }: { children: any }) {
       </head>
       <body className={`${nunito.className}${caveat.className}${inter.className} `}>
         <MantineProvider theme={retroTheme}>
-          <Header/>
+          <Header />
           {children}
           <Footer />
         </MantineProvider>
