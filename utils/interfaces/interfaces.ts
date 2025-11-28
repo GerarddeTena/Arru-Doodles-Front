@@ -22,7 +22,8 @@ export type ProductProps = {
   productName: string;
   productDescription: string;
   productPrice: number;
-  productImage: StaticImageData;
+  productImage: string;
+  stock: number;
 };
 
 // General Methods:
