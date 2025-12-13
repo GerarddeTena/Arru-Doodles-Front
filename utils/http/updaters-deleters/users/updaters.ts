@@ -1,4 +1,4 @@
-import { ResponsePutUsersManager } from '@interfaces/http-initializers/user-initializers';
+import { ResponsePutUsersManager } from '@utils/http/http-initializers/user-initializers';
 import { AsyncFunctionWithMultipleArgs, UserProps } from '@interfaces/interfaces';
 
 

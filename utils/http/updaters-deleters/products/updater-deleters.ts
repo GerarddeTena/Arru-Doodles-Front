@@ -1,7 +1,7 @@
 import {
   ResponseDeleteProductsManager,
   ResponsePutProductsManager,
-} from '@interfaces/http-initializers/products-initializers';
+} from '@utils/http/http-initializers/products-initializers';
 import { HttpManager, ProductProps } from "@interfaces/interfaces";
 
 

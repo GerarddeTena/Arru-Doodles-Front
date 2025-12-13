@@ -1,23 +1,26 @@
 import {
+  FetchBuilderByIdProps,
+  FetchBuildProps,
+  PostProductProds,
+  PutProductProds,
+  ResponseDeleteProps,
+  ResponseGetProdById,
+  ResponseGetProdManager,
+  ResponsePostProdManager,
+  ResponsePutProdManagerProps,
+} from '@interfaces/http-interfaces';
+import { ProductProps } from '@interfaces/interfaces';
+import {
   DeleteOptions,
-  FetchBuilderProps,
-  FetchByIdBuilderProps,
   GetOptions,
   handleResponse,
-  OptionsBuilder,
   UrlBuilder,
-} from '@interfaces/http-initializers/initializers';
-import {
-  AsyncFunctionWithMultipleArgs,
-  FunctionWithoutArgs,
-  HttpManager,
-  ProductProps,
-} from '@interfaces/interfaces';
+} from '@utils/http/http-initializers/initializers';
 
 /*  BUILDERS:  */
 
 // Options:
-export const PostOptionsProducts: OptionsBuilder<ProductProps | FormData, RequestInit> = (data) => {
+export const PostOptionsProducts: PostProductProds = (data) => {
   if (typeof FormData !== 'undefined' && data instanceof FormData) {
     // Envío multipart/form-data: NO establecer Content-Type ni stringify
     return { method: 'POST', body: data };
@@ -31,7 +34,7 @@ export const PostOptionsProducts: OptionsBuilder<ProductProps | FormData, Reques
   };
 };
 
-export const PutOptionsProducts: OptionsBuilder<Partial<ProductProps>, RequestInit> = (data) => ({
+export const PutOptionsProducts: PutProductProds = (data) => ({
   method: 'PUT',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify(data),
@@ -39,15 +42,11 @@ export const PutOptionsProducts: OptionsBuilder<Partial<ProductProps>, RequestIn
 
 // Fetches:
 
-export const FetchProductsBuilder: FetchBuilderProps<RequestInit, Response> = async (options) => {
+export const FetchProductsBuilder: FetchBuildProps = async (options) => {
   return await fetch(UrlBuilder('Products'), options);
 };
 
-export const FetchProductsBuilderById: FetchByIdBuilderProps<
-  string | number | undefined,
-  RequestInit,
-  Response
-> = async (id, options) => {
+export const FetchProductsBuilderById: FetchBuilderByIdProps = async (id, options) => {
   return await fetch(UrlBuilder(`Products/${id}`), options);
 };
 
@@ -55,44 +54,36 @@ export const FetchProductsBuilderById: FetchByIdBuilderProps<
 
 // GET all Products:
 
-export const ResponseGetProductsManager: FunctionWithoutArgs<
-  Promise<ProductProps[]>
-> = async () => {
+export const ResponseGetProductsManager: ResponseGetProdManager = async () => {
   const res = await FetchProductsBuilder(GetOptions());
   return handleResponse<ProductProps[]>(res, 'GET');
 };
 
 // GET by ID:
 
-export const ResponseProductByIdManager: HttpManager<string | number, ProductProps> = async (
-  productId
-) => {
+export const ResponseProductByIdManager: ResponseGetProdById = async (productId) => {
   const res = await FetchProductsBuilderById(productId, GetOptions());
   return handleResponse<ProductProps>(res, 'GET');
 };
 
 // POST:
 
-export const ResponsePostProductsManager: HttpManager<
-  ProductProps | FormData,
-  ProductProps
-> = async (productData) => {
+export const ResponsePostProductsManager: ResponsePostProdManager = async (productData) => {
   const res = await FetchProductsBuilder(PostOptionsProducts(productData));
   return handleResponse<ProductProps>(res, 'POST');
 };
 
 // PUT:
-export const ResponsePutProductsManager: AsyncFunctionWithMultipleArgs<
-  [string | number, Partial<ProductProps>, ProductProps]
-> = async (productId, userData) => {
+export const ResponsePutProductsManager: ResponsePutProdManagerProps = async (
+  productId,
+  userData
+) => {
   const res = await FetchProductsBuilderById(productId, PutOptionsProducts(userData));
   return handleResponse<ProductProps>(res, 'PUT');
 };
 
 // DELETE:
-export const ResponseDeleteProductsManager: HttpManager<string | number, Response> = async (
-  productId
-) => {
+export const ResponseDeleteProductsManager: ResponseDeleteProps = async (productId) => {
   const res = await FetchProductsBuilderById(productId, DeleteOptions());
   return handleResponse<Response>(res, 'DELETE');
 };

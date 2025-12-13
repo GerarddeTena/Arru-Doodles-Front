@@ -1,5 +1,5 @@
-import {ResponseGetUsersManager, ResponseUserByIdManager} from "@interfaces/http-initializers/user-initializers";
-import {GetOptions} from "@interfaces/http-initializers/initializers";
+import {ResponseGetUsersManager, ResponseUserByIdManager} from "@utils/http/http-initializers/user-initializers";
+import {GetOptions} from "@utils/http/http-initializers/initializers";
 
 export const getAllUsersDispatcher = () => {
     return ResponseGetUsersManager(GetOptions());
