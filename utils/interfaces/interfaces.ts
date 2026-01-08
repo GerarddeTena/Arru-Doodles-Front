@@ -11,8 +11,8 @@ export type LanguagesProps = {
 };
 
 export type UserProps = {
-  id?: number;
-  userName: string;
+  userId?: string;
+  userName?: string;
   email: string;
   password: string;
 };
@@ -22,7 +22,8 @@ export type ProductProps = {
   productName: string;
   productDescription: string;
   productPrice: number;
-  productImage: StaticImageData;
+  productImage: string;
+  stock: number;
 };
 
 // General Methods:
